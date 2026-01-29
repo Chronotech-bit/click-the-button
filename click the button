@@ -1,0 +1,32 @@
+#include "crow.h"
+
+int main() {
+    crow::SimpleApp app;
+
+    // 1. The Main Page (HTML with a button)
+    CROW_ROUTE(app, "/")([]() {
+        return "<html>"
+               "<body>"
+               "<h1>C++ Clicker Website</h1>"
+               "<button onclick='sendClick()'>Click Me!</button>"
+               "<p id='response'></p>"
+               "<script>"
+               "  function sendClick() {"
+               "    fetch('/click')"
+               "      .then(res => res.text())"
+               "      .then(data => document.getElementById('response').innerText = data);"
+               "  }"
+               "</script>"
+               "</body>"
+               "</html>";
+    });
+
+    // 2. The C++ Route that handles the click
+    CROW_ROUTE(app, "/click")([]() {
+        return "C++ received your click! Great job.";
+    });
+
+    // Start the server on port 8080
+    app.port(8080).multithreaded().run();
+}
+
